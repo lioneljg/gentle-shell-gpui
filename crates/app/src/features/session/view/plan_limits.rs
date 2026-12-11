@@ -405,6 +405,7 @@ impl SessionView {
                 // closes the card (text only, no icon).
                 let weak = weak_see_all.clone();
                 ActionButton::new("plan-see-all")
+                    .debug_selector(|| "plan-see-all".into())
                     .ghost()
                     .xsmall()
                     .label(see_all_label.clone())
@@ -426,10 +427,17 @@ impl SessionView {
                     .action(see_all),
                 body,
             )
+            .open(self.live.plan_card)
             .on_open_change(move |open, _, cx| {
-                if *open {
-                    let _ = weak_open.update(cx, |this, cx| this.subscription_seed(cx));
-                }
+                let _ = weak_open.update(cx, |this, cx| {
+                    this.live.plan_card = *open;
+                    if *open {
+                        this.subscription_seed(cx);
+                    } else {
+                        this.live.escape_closed = Some(std::time::Instant::now());
+                    }
+                    cx.notify();
+                });
             }),
         )
     }

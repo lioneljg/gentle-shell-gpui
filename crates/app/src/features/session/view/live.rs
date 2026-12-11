@@ -48,6 +48,10 @@ pub(in crate::features::session) struct Live {
     pub(in crate::features::session) link_menu: Option<super::links::LinkMenu>,
     /// Whether the composer's reasoning effort popover is open.
     pub(in crate::features::session) effort_picker: bool,
+    /// Whether the composer's plan-limits card is open. Kept here, not in the
+    /// popover, so a frame without the chip (fresh limits at the end of a
+    /// turn) does not close it: only the user does.
+    pub(in crate::features::session) plan_card: bool,
     /// Where the effort knob springs from (0..=1 along the slider), when the
     /// level last changed, and a counter that restarts its animation on
     /// every change.
